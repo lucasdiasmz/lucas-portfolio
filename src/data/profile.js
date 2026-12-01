@@ -202,6 +202,7 @@ export const projects = [
     },
     technologies: ['HTML', 'CSS', 'JavaScript', 'Java'],
     repo: 'https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti2-8183100-acessa-mob',
+    site: 'https://acessamob.vercel.app',
   },
   {
     id: 'lp-luizadiasmakeup',
