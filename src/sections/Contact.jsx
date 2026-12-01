@@ -9,14 +9,6 @@ import { useLanguage } from '../i18n/LanguageContext.jsx'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-const emailjsConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-}
-const emailjsReady = Object.values(emailjsConfig).every(
-  (v) => typeof v === 'string' && v.length > 0 && !v.endsWith('_aqui'),
-)
 
 // Retorna a chave de erro (dentro de t.contact.validation) ou '' se o campo estiver válido
 function validateField(field, value) {
@@ -40,6 +32,11 @@ const initialValues = { name: '', email: '', message: '' }
 const fields = ['name', 'email', 'message']
 
 const mailTo = contacts.find((c) => c.type === 'email')?.value
+
+// Envio pelo FormSubmit (formsubmit.co): sem conta nem chaves. Na primeira mensagem,
+// o FormSubmit manda um e-mail de ativação para `mailTo`; depois de ativado, as
+// mensagens chegam direto na caixa de entrada.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${mailTo}`
 
 // Cartão de um canal de contato: o cartão inteiro é o link; o botão copia o endereço
 function ContactCard({ contact }) {
@@ -108,7 +105,7 @@ function ContactForm() {
   const [values, setValues] = useState(initialValues)
   const [errors, setErrors] = useState({})
   const [honeypot, setHoneypot] = useState('')
-  const [status, setStatus] = useState('idle') // idle | sending | success | error | notConfigured
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
 
   const errorText = (field) => (errors[field] ? t.contact.validation[errors[field]] : '')
 
@@ -152,25 +149,23 @@ ${values.name.trim()}`,
       return
     }
 
-    if (!emailjsReady) {
-      setStatus('notConfigured')
-      return
-    }
-
     setStatus('sending')
     try {
-      const { default: emailjs } = await import('@emailjs/browser')
-      await emailjs.send(
-        emailjsConfig.serviceId,
-        emailjsConfig.templateId,
-        {
-          from_name: values.name.trim(),
-          from_email: values.email.trim(),
-          reply_to: values.email.trim(),
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
           message: values.message.trim(),
-        },
-        { publicKey: emailjsConfig.publicKey },
-      )
+          _replyto: values.email.trim(),
+          _subject: `${t.contact.mailSubject}: ${values.name.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.statusText)
       setStatus('success')
       setValues(initialValues)
       setErrors({})
@@ -274,9 +269,9 @@ ${values.name.trim()}`,
             <FaCheck aria-hidden="true" /> {t.contact.success}
           </p>
         )}
-        {(status === 'error' || status === 'notConfigured') && (
+        {status === 'error' && (
           <div className="flex animate-rise flex-wrap items-center gap-x-4 gap-y-3">
-            <p className={status === 'error' ? 'text-danger' : 'text-warning'}>{t.contact[status]}</p>
+            <p className="text-danger">{t.contact.error}</p>
             <a href={mailHref} className="btn-ghost px-4 py-2 text-[0.7rem]">
               <FaEnvelope aria-hidden="true" /> {t.contact.openMail}
             </a>

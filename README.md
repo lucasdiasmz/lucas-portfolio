@@ -69,7 +69,7 @@ Este projeto é o meu **portfólio profissional**, desenvolvido como trabalho do
 - 🗂️ **Cards de projetos** do mais recente ao mais antigo, com período, tecnologias, links para o repositório e o site, e botão "Ler mais".
 - ✨ **Animações:** abertura com a marca, títulos que surgem letra a letra, texto digitado no topo, cursor laranja, barra de progresso de leitura e brilho nos cartões (tudo desligado com `prefers-reduced-motion`).
 - 📄 **Currículo** em PDF, com botão para baixar, opção de abrir em nova aba e visualização na própria página.
-- 📨 **Formulário de contato funcional** com envio por e-mail (EmailJS), validação de campos, mensagens de erro acessíveis e proteção simples contra robôs (honeypot).
+- 📨 **Formulário de contato funcional** com envio por e-mail (FormSubmit), validação de campos, mensagens de erro acessíveis e proteção simples contra robôs (honeypot).
 - 🔗 **Ícones clicáveis** para e-mail, WhatsApp, LinkedIn e GitHub.
 - 📱 **Design responsivo** (mobile first) e acessível (link "pular para o conteúdo", foco visível, `aria-*`, respeito a `prefers-reduced-motion`).
 - ✏️ **Conteúdo editável em um só lugar:** `src/data/profile.js`.
@@ -86,7 +86,7 @@ Este projeto é o meu **portfólio profissional**, desenvolvido como trabalho do
 - **Estilização:** [Tailwind CSS 4](https://tailwindcss.com/) (tokens de tema em `src/index.css`)
 - **Ícones:** [React Icons](https://react-icons.github.io/react-icons/) (Font Awesome 6)
 - **Gerenciamento de estado:** Context API (idioma) e `useState` local
-- **Envio de e-mail:** [EmailJS](https://www.emailjs.com/) (`@emailjs/browser`)
+- **Envio de e-mail:** [FormSubmit](https://formsubmit.co/) (sem dependência no código)
 - **Build tool:** [Vite 8](https://vite.dev/)
 - **Linter:** [Oxlint](https://oxc.rs/docs/guide/usage/linter)
 
@@ -103,7 +103,6 @@ Este projeto é o meu **portfólio profissional**, desenvolvido como trabalho do
 | `react` / `react-dom` | ^19.2 | Interface |
 | `react-router-dom` | ^7.18 | Rotas entre páginas |
 | `tailwindcss` / `@tailwindcss/vite` | ^4.3 | Estilos utilitários |
-| `@emailjs/browser` | ^5.0 | Envio do formulário por e-mail |
 | `react-icons` | ^5.7 | Ícones |
 | `vite` / `@vitejs/plugin-react` | ^8.3 / ^6.1 | Build e dev server |
 | `oxlint` | ^1.81 | Análise estática do código |
@@ -112,7 +111,7 @@ Este projeto é o meu **portfólio profissional**, desenvolvido como trabalho do
 
 ## 🏗 Arquitetura
 
-Aplicação **SPA (Single Page Application)** somente de front-end, sem back-end próprio: o envio de e-mail é delegado ao EmailJS, e o conteúdo vem de um arquivo de dados local.
+Aplicação **SPA (Single Page Application)** somente de front-end, sem back-end próprio: o envio de e-mail é delegado ao FormSubmit, e o conteúdo vem de um arquivo de dados local.
 
 - **Camada de dados (`src/data`):** `profile.js` guarda perfil, projetos, currículo e contatos. Textos em `{ pt, en }`.
 - **Camada de i18n (`src/i18n`):** `LanguageContext` expõe `t` (textos fixos da interface), `pick()` (escolhe `pt` ou `en` em objetos de conteúdo) e `setLang()`.
@@ -122,7 +121,7 @@ Aplicação **SPA (Single Page Application)** somente de front-end, sem back-end
 **Decisões e trade-offs**
 
 - *Dados em arquivo JS, não em API:* simples e rápido de editar para um portfólio pessoal. O custo é precisar de um novo deploy para atualizar o conteúdo.
-- *EmailJS no front-end:* dispensa servidor, mas a chave pública fica visível no navegador (é o comportamento esperado do EmailJS; o controle de abuso é feito no painel dele).
+- *FormSubmit no front-end:* dispensa servidor e chaves, mas o e-mail de destino fica visível no código (ele já é público na página de contato).
 - *Sem biblioteca de i18n:* só há dois idiomas e poucas strings, então um Context próprio resolve sem dependência extra.
 
 ---
@@ -135,23 +134,11 @@ Aplicação **SPA (Single Page Application)** somente de front-end, sem back-end
 - **npm** (já vem com o Node.js)
 - **Git**
 
-### 🔑 Variáveis de Ambiente
+### 📨 Formulário de contato
 
-O formulário de contato usa o EmailJS. Crie o arquivo **`.env.local`** na raiz do projeto (use o `.env.example` como modelo):
+O formulário envia pelo [FormSubmit](https://formsubmit.co/), sem conta, chaves nem variáveis de ambiente. As mensagens vão para o e-mail do contato `email` em `src/data/profile.js`.
 
-| Variável | Descrição | Exemplo |
-| -------- | --------- | ------- |
-| `VITE_EMAILJS_SERVICE_ID` | ID do serviço de e-mail conectado no EmailJS | `service_abc123` |
-| `VITE_EMAILJS_TEMPLATE_ID` | ID do template de mensagem | `template_xyz789` |
-| `VITE_EMAILJS_PUBLIC_KEY` | Chave pública da conta | `AbCdEfGhIjKlMnOp` |
-
-> **Obs:** em projetos Vite, só variáveis que começam com `VITE_` ficam disponíveis no código do navegador. Sem essas variáveis o site funciona normalmente, mas o formulário avisa que o envio ainda não foi configurado.
-
-**Como configurar o EmailJS (grátis):**
-
-1. Crie uma conta em [emailjs.com](https://www.emailjs.com/) e, em **Email Services**, conecte seu Gmail (ou outro provedor). Anote o *Service ID*.
-2. Em **Email Templates**, crie um template. No campo **To Email**, coloque o e-mail que vai *receber* as mensagens. No corpo, use as variáveis `{{from_name}}`, `{{from_email}}` e `{{message}}`, e em **Reply To** use `{{reply_to}}`. Anote o *Template ID*.
-3. Em **Account → General**, copie a *Public Key*.
+Na primeira mensagem enviada pelo site publicado, o FormSubmit manda um e-mail de ativação para esse endereço. Clique no link de ativação uma vez; a partir daí as mensagens chegam direto na caixa de entrada.
 
 ### 📦 Instalação de Dependências
 
@@ -190,8 +177,7 @@ O site é publicado gratuitamente na **Vercel**.
 1. Envie o projeto para o GitHub.
 2. Em [vercel.com](https://vercel.com/), clique em **Add New → Project** e importe o repositório.
 3. A Vercel detecta o Vite sozinha (*Build Command:* `npm run build`, *Output Directory:* `dist`).
-4. Em **Settings → Environment Variables**, adicione as três variáveis `VITE_EMAILJS_*` descritas acima.
-5. Clique em **Deploy**. A cada `git push` na branch principal, um novo deploy é feito automaticamente (e cada Pull Request ganha um *preview*).
+4. Clique em **Deploy**. A cada `git push` na branch principal, um novo deploy é feito automaticamente (e cada Pull Request ganha um *preview*).
 
 O arquivo `vercel.json` já configura o redirecionamento das rotas para o `index.html`.
 
@@ -299,7 +285,7 @@ E com testes manuais em Chrome (desktop e viewport de celular de 390 px): navega
 - 📖 [Vite](https://vite.dev/guide/)
 - 📖 [Tailwind CSS](https://tailwindcss.com/docs)
 - 📖 [React Router](https://reactrouter.com/home)
-- 📖 [EmailJS — SDK para navegador](https://www.emailjs.com/docs/sdk/installation/)
+- 📖 [FormSubmit — envio por AJAX](https://formsubmit.co/ajax-documentation)
 - 📖 [Deploy do Vite na Vercel](https://vercel.com/docs/frameworks/frontend/vite)
 
 ---
