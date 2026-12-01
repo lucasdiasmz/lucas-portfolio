@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <title>Currículo - Lucas Dias Melo</title>
 <style>
-  @page { size: A4; margin: 15mm 17mm; }
+  @page { size: A4; margin: 12mm 16mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: Cambria, Georgia, "Times New Roman", serif;
     font-size: 10.5pt;
-    line-height: 1.38;
+    line-height: 1.32;
     color: #111;
   }
   header { text-align: center; margin-bottom: 12pt; }
+  .item:last-child { margin-bottom: 0; }
   h1 { font-size: 19pt; letter-spacing: .04em; }
   .cargo { font-size: 14pt; font-weight: bold; margin-top: 1pt; }
   .contato { font-size: 9.5pt; margin-top: 3pt; }
@@ -24,9 +25,9 @@
     letter-spacing: .03em;
     border-bottom: 1.2px solid #111;
     padding-bottom: 2pt;
-    margin: 13pt 0 7pt;
+    margin: 11pt 0 6pt;
   }
-  .item { margin-bottom: 8pt; break-inside: avoid; }
+  .item { margin-bottom: 12pt; break-inside: avoid; }
   .linha { display: flex; justify-content: space-between; gap: 12pt; font-weight: bold; }
   .org { text-transform: uppercase; }
   .sub { font-style: italic; }
@@ -59,21 +60,30 @@
 <h2>Projetos</h2>
 
 <div class="item">
+  <div class="linha"><span class="org">AcessaMob</span><span>PUC Minas</span></div>
+  <div class="linha sub"><span>Projeto acadêmico em equipe (TI2) • Concluído</span><span>2026/2</span></div>
+  <ul>
+    <li>Site voltado ao cuidado de idosos, desenvolvido em equipe na disciplina de Trabalho Interdisciplinar 2</li>
+    <li>Front-end em HTML, CSS e JavaScript, com back-end em Java</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="linha"><span class="org">Portfólio pessoal</span><span>lucas-dias-dev.vercel.app</span></div>
+  <div class="linha sub"><span>Site pessoal • Projeto individual</span><span>2026/2</span></div>
+  <ul>
+    <li>Site em React, Vite e Tailwind CSS, bilíngue (português e inglês), com projetos, habilidades e contato</li>
+    <li>Animações com GSAP otimizadas, com suporte a movimento reduzido e layout responsivo</li>
+  </ul>
+</div>
+
+<div class="item">
   <div class="linha"><span class="org">Luiza Dias Makeup</span><span>luizadiasmakeup.vercel.app</span></div>
   <div class="linha sub"><span>Landing page • Projeto individual</span><span>2026/2</span></div>
   <ul>
     <li>Criei o design system, desenvolvi e publiquei a página de uma maquiadora de noivas em Divinópolis-MG</li>
     <li>Página única com vídeo de fundo, portfólio e depoimentos, feita em HTML, CSS e JavaScript</li>
     <li>Agendamento pelo WhatsApp com a mensagem já preenchida com nome, telefone e data do evento</li>
-  </ul>
-</div>
-
-<div class="item">
-  <div class="linha"><span class="org">AcessaMob</span><span>PUC Minas</span></div>
-  <div class="linha sub"><span>Projeto acadêmico em equipe (TI2) • Em desenvolvimento</span><span>2026/2</span></div>
-  <ul>
-    <li>Site voltado ao cuidado de idosos, desenvolvido em equipe na disciplina de Trabalho Interdisciplinar 2</li>
-    <li>Front-end em HTML, CSS e JavaScript, com back-end em Java</li>
   </ul>
 </div>
 
@@ -90,7 +100,7 @@
   <div class="linha"><span class="org">Overengineering</span><span>PUC Minas</span></div>
   <div class="linha sub"><span>Jogo em equipe com Python e Pygame</span><span>2026/1</span></div>
   <ul>
-    <li>Jogo de tower defense com arquitetura orientada a objetos: classes base e subclasses para torres e projéteis</li>
+    <li>Tower defense orientado a objetos, com classes base e subclasses para torres e projéteis</li>
     <li>Atuei na resolução de issues do projeto; o jogo conta com um inimigo do tipo chefe</li>
   </ul>
 </div>
@@ -104,7 +114,7 @@
 <h2>Informações adicionais</h2>
 <ul style="margin-left: 30pt;">
   <li><b>Tecnologias:</b> Java, Spring Boot, Python, Pygame, HTML, CSS, JavaScript, React, Git e GitHub</li>
-  <li><b>Práticas:</b> Orientação a objetos, APIs REST, código limpo, design responsivo, desenvolvimento assistido por IA com validação humana</li>
+  <li><b>Práticas:</b> Orientação a objetos, APIs REST, código limpo, design responsivo e desenvolvimento com IA</li>
   <li><b>Idiomas:</b> Português (nativo); Inglês (uso diário nos estudos)</li>
   <li><b>Disponibilidade:</b> Estágio, início imediato</li>
 </ul>
