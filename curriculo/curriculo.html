@@ -31,7 +31,8 @@
   .linha { display: flex; justify-content: space-between; gap: 12pt; font-weight: bold; }
   .org { text-transform: uppercase; }
   .sub { font-style: italic; }
-  .sub span:first-child { font-weight: bold; }
+  .grupo { font-style: italic; font-weight: bold; margin: 2pt 0 6pt; text-decoration: underline; text-underline-offset: 2pt; }
+  .sub a { text-decoration: none; }
   ul { margin: 3pt 0 0 30pt; }
   li { margin-bottom: 1.5pt; padding-left: 4pt; }
   p.sobre { text-align: justify; }
@@ -59,49 +60,48 @@
 
 <h2>Projetos</h2>
 
+<div class="grupo">Acadêmicos • PUC Minas</div>
 <div class="item">
-  <div class="linha"><span class="org">AcessaMob</span><span>PUC Minas</span></div>
-  <div class="linha sub"><span>Projeto acadêmico em equipe (TI2) • Concluído</span><span>2026/2</span></div>
+  <div class="linha"><span class="org">AcessaMob</span><span>2026/2</span></div>
+  <div class="sub">Projeto em equipe na disciplina de TI2 • Concluído</div>
   <ul>
     <li>Site voltado ao cuidado de idosos, desenvolvido em equipe na disciplina de Trabalho Interdisciplinar 2</li>
     <li>Front-end em HTML, CSS e JavaScript, com back-end em Java</li>
   </ul>
 </div>
-
 <div class="item">
-  <div class="linha"><span class="org">Portfólio pessoal</span><span>lucas-dias-dev.vercel.app</span></div>
-  <div class="linha sub"><span>Site pessoal • Projeto individual</span><span>2026/2</span></div>
+  <div class="linha"><span class="org">Overengineering</span><span>2026/1</span></div>
+  <div class="sub">Jogo em equipe com Python e Pygame</div>
+  <ul>
+    <li>Tower defense orientado a objetos, com classes base e subclasses para torres e projéteis</li>
+    <li>Atuei na resolução de issues do projeto; o jogo conta com um inimigo do tipo chefe</li>
+  </ul>
+</div>
+
+<div class="grupo">Pessoais e para clientes</div>
+<div class="item">
+  <div class="linha"><span class="org">Portfólio pessoal</span><span>2026/2</span></div>
+  <div class="sub">Projeto individual • <a href="https://lucasdiasm.dev">lucasdiasm.dev</a></div>
   <ul>
     <li>Site em React, Vite e Tailwind CSS, bilíngue (português e inglês), com projetos, habilidades e contato</li>
     <li>Animações com GSAP otimizadas, com suporte a movimento reduzido e layout responsivo</li>
   </ul>
 </div>
-
 <div class="item">
-  <div class="linha"><span class="org">Luiza Dias Makeup</span><span>luizadiasmakeup.vercel.app</span></div>
-  <div class="linha sub"><span>Landing page • Projeto individual</span><span>2026/2</span></div>
-  <ul>
-    <li>Criei o design system, desenvolvi e publiquei a página de uma maquiadora de noivas em Divinópolis-MG</li>
-    <li>Página única com vídeo de fundo, portfólio e depoimentos, feita em HTML, CSS e JavaScript</li>
-    <li>Agendamento pelo WhatsApp com a mensagem já preenchida com nome, telefone e data do evento</li>
-  </ul>
-</div>
-
-<div class="item">
-  <div class="linha"><span class="org">Primeira REST API</span><span>github.com/lucasdiasmz</span></div>
-  <div class="linha sub"><span>Projeto pessoal</span><span>2026/2</span></div>
+  <div class="linha"><span class="org">Primeira REST API</span><span>2026/2</span></div>
+  <div class="sub">Projeto individual • <a href="https://github.com/lucasdiasmz/firstRestAPI-Spring">github.com/lucasdiasmz</a></div>
   <ul>
     <li>API REST de lista de tarefas, meu primeiro projeto com Java e Spring Boot</li>
     <li>Estrutura em camadas, do controlador à persistência dos dados</li>
   </ul>
 </div>
-
 <div class="item">
-  <div class="linha"><span class="org">Overengineering</span><span>PUC Minas</span></div>
-  <div class="linha sub"><span>Jogo em equipe com Python e Pygame</span><span>2026/1</span></div>
+  <div class="linha"><span class="org">Luiza Dias Makeup</span><span>2026/2</span></div>
+  <div class="sub">Landing page para cliente • <a href="https://luizadiasmakeup.vercel.app">luizadiasmakeup.vercel.app</a></div>
   <ul>
-    <li>Tower defense orientado a objetos, com classes base e subclasses para torres e projéteis</li>
-    <li>Atuei na resolução de issues do projeto; o jogo conta com um inimigo do tipo chefe</li>
+    <li>Criei o design system, desenvolvi e publiquei a página de uma maquiadora de noivas em Divinópolis-MG</li>
+    <li>Página única com vídeo de fundo, portfólio e depoimentos, feita em HTML, CSS e JavaScript</li>
+    <li>Agendamento pelo WhatsApp com a mensagem já preenchida com nome, telefone e data do evento</li>
   </ul>
 </div>
 
