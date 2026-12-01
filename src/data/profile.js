@@ -229,8 +229,8 @@ export const projects = [
 //  `updated` ('AAAA-MM') é a data da última versão do currículo.
 // -----------------------------------------------------------------------------
 export const resume = {
-  file: null, // TODO: adicionar o PDF do currículo
-  updated: null,
+  file: '/curriculo-lucas-dias-melo.pdf',
+  updated: '2026-12',
 }
 
 // -----------------------------------------------------------------------------
