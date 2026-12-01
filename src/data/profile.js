@@ -200,7 +200,6 @@ export const projects = [
       pt: 'Site para cuidado de idosos, desenvolvido na disciplina de TI2 do curso de Engenharia de Software da PUC Minas.',
       en: 'Website for elderly care, developed for the TI2 course of the Software Engineering program at PUC Minas.',
     },
-    status: 'in-progress', // mostra a etiqueta "Em desenvolvimento"
     technologies: ['HTML', 'CSS', 'JavaScript', 'Java'],
     repo: 'https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti2-8183100-acessa-mob',
   },
